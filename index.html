@@ -1,105 +1,223 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gourav | Digital Marketer</title>
+<meta name="description" content="Gourav - Web Designer and Digital Marketer. Website design, SEO, graphic design and video editing services.">
+<title>Gourav | Creative Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Poppins,sans-serif;
-background:#080812;
-color:white;
+:root{
+ --bg:#080812;
+ --card:#131322;
+ --purple:#a78bfa;
+ --blue:#60a5fa;
+ --muted:#aaa9bb;
+ --border:#29243d;
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ font-family:Poppins,sans-serif;
+ background:var(--bg);color:#fff;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
 .container{width:90%;max-width:1150px;margin:auto}
 header{
-position:fixed;top:0;width:100%;
-background:#10101c;
-padding:18px 0;
-z-index:100;
-border-bottom:1px solid #29243d;
+ position:fixed;top:0;width:100%;z-index:100;
+ background:rgba(8,8,18,.88);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
 }
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;color:#a78bfa}
-nav a{text-decoration:none;color:white;margin-left:20px;font-size:13px}
+nav{
+ min-height:75px;display:flex;
+ align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:800;color:var(--purple)}
+.logo span{color:white}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:#ddd;transition:.3s}
+.nav-links a:hover{color:var(--purple)}
+.menu-btn{
+ display:none;background:none;border:0;color:white;
+ font-size:27px;cursor:pointer;
+}
 .hero{
-min-height:100vh;
-display:flex;align-items:center;
-padding-top:100px;
-background:radial-gradient(circle at 80% 40%,#41227755,transparent 40%);
+ min-height:100vh;display:flex;align-items:center;
+ padding:125px 0 70px;
+ background:
+ radial-gradient(ellipse at 80% 40%,#542d9650,transparent 40%),
+ radial-gradient(ellipse at 10% 80%,#174c7c30,transparent 35%);
 }
-.hero h1{font-size:65px;line-height:1.2}
-.hero h1 span{color:#a78bfa}
-.hero h2{color:#c4b5fd;margin:15px 0}
-.hero p{color:#aaa;max-width:600px;margin:20px 0}
+.hero-grid{
+ display:grid;grid-template-columns:1.3fr .7fr;
+ align-items:center;gap:40px;
+}
+.tag{
+ display:inline-block;padding:9px 16px;
+ border:1px solid #65499b;border-radius:30px;
+ color:#c4b5fd;font-size:12px;
+ background:#a78bfa12;
+}
+.hero h1{
+ font-size:clamp(42px,7vw,72px);
+ line-height:1.15;margin:22px 0 12px;
+}
+.gradient{
+ background:linear-gradient(90deg,#c4b5fd,#60a5fa);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;
+}
+.hero h2{font-size:clamp(19px,3vw,27px);color:#c4b5fd}
+.hero p,.description{color:var(--muted);line-height:1.9}
+.hero p{max-width:620px;margin:20px 0}
 .btn{
-display:inline-block;
-padding:13px 25px;
-background:linear-gradient(90deg,#8b5cf6,#3b82f6);
-border-radius:8px;
-color:white;text-decoration:none;
-margin:8px 8px 8px 0;
+ display:inline-block;padding:13px 23px;
+ border-radius:9px;margin:7px 8px 7px 0;
+ background:linear-gradient(100deg,#8b5cf6,#3b82f6);
+ font-size:13px;font-weight:600;
+ transition:.3s;border:1px solid transparent;
 }
-section{padding:90px 0}
-.heading{font-size:38px;margin-bottom:25px}
-.heading span{color:#a78bfa}
-.about p,.description{color:#aaa;line-height:1.9}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #8b5cf644}
+.btn-outline{background:transparent;border-color:#8060bd}
+.avatar-wrap{
+ display:flex;justify-content:center;align-items:center;
+}
+.avatar{
+ width:min(330px,75vw);aspect-ratio:1;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:110px;font-weight:800;color:white;
+ background:radial-gradient(circle at 30% 25%,#a78bfa,#42247b 55%,#111126);
+ border:5px solid #a78bfa55;
+ box-shadow:0 0 65px #8b5cf655,0 0 120px #3b82f622;
+ position:relative;
+}
+.avatar:after{
+ content:"CREATIVE • DIGITAL • DESIGN";
+ position:absolute;bottom:-25px;
+ font-size:10px;letter-spacing:3px;
+ color:#c4b5fd;white-space:nowrap;
+}
+section{padding:95px 0}
+.section-label{
+ color:#a78bfa;font-size:12px;
+ font-weight:600;letter-spacing:3px;
+ text-transform:uppercase;margin-bottom:10px;
+}
+.heading{font-size:clamp(29px,4vw,40px);margin-bottom:25px}
+.heading span{color:var(--purple)}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;align-items:center;
+}
+.about-card,.card,.project,.contact-box{
+ background:linear-gradient(145deg,#171627,#10101c);
+ border:1px solid var(--border);
+ border-radius:16px;padding:27px;
+ transition:.3s;
+}
+.about-card:hover,.card:hover,.project:hover{
+ transform:translateY(-7px);border-color:#8b5cf6;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;margin-top:20px;
+}
+.stat{
+ padding:20px;border:1px solid var(--border);
+ background:#171627;border-radius:12px;
+}
+.stat h3{font-size:25px;color:var(--purple)}
+.stat p{font-size:12px;color:var(--muted)}
 .grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
-margin-top:30px;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;margin-top:30px;
 }
-.card{
-background:#151523;
-padding:28px;
-border:1px solid #29243d;
-border-radius:15px;
-transition:.3s;
-}
-.card:hover{transform:translateY(-8px);border-color:#a78bfa}
-.card h3{margin:12px 0}
-.card p{color:#aaa;font-size:14px}
-.icon{font-size:35px}
-.skills{display:flex;flex-wrap:wrap;gap:12px}
+.card .icon,.project .icon{font-size:34px}
+.card h3,.project h3{margin:15px 0 8px}
+.card p,.project p{font-size:13px;color:var(--muted);line-height:1.8}
+.skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
 .skills span{
-padding:10px 18px;
-background:#191929;
-border:1px solid #39304f;
-border-radius:8px;
-font-size:13px;
+ padding:11px 18px;border-radius:9px;
+ background:#171627;border:1px solid #39304f;
+ color:#d6ccf6;font-size:13px;
+ transition:.3s;
 }
-.project{
-background:#151523;
-padding:25px;
-border-radius:12px;
-border:1px solid #29243d;
+.skills span:hover{background:#432879;border-color:var(--purple)}
+.project{padding:25px}
+.project .project-type{
+ color:#a78bfa;font-size:11px;letter-spacing:2px;
+ text-transform:uppercase;
 }
-.project p{color:#aaa;font-size:14px}
-.contact-box{
-padding:40px;
-background:#171526;
-border:1px solid #6946a5;
-border-radius:18px;
+.project .project-link{
+ display:inline-block;color:#c4b5fd;
+ font-size:12px;margin-top:15px;
 }
+.education-list{display:grid;gap:15px}
+.education-item{
+ padding:22px;border-left:3px solid var(--purple);
+ background:#151523;border-radius:8px;
+}
+.education-item h3{font-size:16px;margin-bottom:6px}
+.education-item p{color:var(--muted);font-size:13px}
+.contact-box{text-align:center;padding:50px 25px}
+.contact-box h3{font-size:26px;margin-bottom:15px}
+.contact-box p{max-width:650px;margin:0 auto}
+.contact-links{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:12px;margin-top:25px;
+}
+.contact-links a{
+ padding:12px 17px;border:1px solid #51406e;
+ border-radius:9px;font-size:13px;
+ transition:.3s;
+}
+.contact-links a:hover{background:#39245d}
 footer{
-padding:25px;text-align:center;
-border-top:1px solid #29243d;
-color:#aaa;font-size:13px;
+ padding:28px 0;text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);font-size:12px;
 }
-.reveal{animation:fade 1s ease}
-@keyframes fade{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
+.whatsapp{
+ position:fixed;bottom:25px;right:25px;
+ z-index:99;width:55px;height:55px;
+ display:grid;place-items:center;border-radius:50%;
+ background:#25d366;color:white;font-size:25px;
+ box-shadow:0 5px 25px #25d36655;
 }
-@media(max-width:700px){
-.hero h1{font-size:43px}
-.grid{grid-template-columns:1fr}
-nav a{margin-left:7px;font-size:11px}
-.heading{font-size:30px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .avatar-wrap{grid-row:1}
+ .avatar{width:210px;font-size:75px}
+ .hero-content{text-align:center}
+ .hero-content p{margin-left:auto;margin-right:auto}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:75px;left:0;width:100%;
+  background:#10101c;padding:25px;
+  flex-direction:column;gap:22px;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .grid{grid-template-columns:1fr}
+ section{padding:70px 0}
+ .contact-box{padding:30px 15px}
+ .hero{min-height:auto;padding:125px 0 75px}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -107,211 +225,214 @@ nav a{margin-left:7px;font-size:11px}
 <body>
 
 <header>
-<div class="container">
-<nav>
-<div class="logo">GOURAV.</div>
-<div>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#services">Services</a>
-<a href="#skills">Skills</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
-</div>
+ <div class="container">
+  <nav>
+   <a href="#home" class="logo">GOURAV<span>.</span></a>
+   <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+   <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+   </div>
+  </nav>
+ </div>
 </header>
 
+<main>
 <section class="hero" id="home">
-<div class="container reveal">
-<p>WELCOME TO MY PORTFOLIO</p>
-<h1>Hi, I'm <span>Gourav</span></h1>
-<h2>Web Designer & Digital Marketer</h2>
-<p>I'm a creative enthusiast passionate about website designing, SEO, graphic designing, video editing and photo editing. I love transforming ideas into attractive digital experiences.</p>
-<a href="#contact" class="btn">Hire Me ↗</a>
-<a href="#services" class="btn">Explore Services</a>
-</div>
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <span class="tag">✦ WELCOME TO MY PORTFOLIO</span>
+   <h1>Hi, I'm <span class="gradient">Gourav</span></h1>
+   <h2>Web Designer & Digital Marketer</h2>
+   <p>
+    I create modern websites, engaging graphics and creative digital
+    experiences. I love transforming ideas into meaningful designs
+    and helping businesses grow online.
+   </p>
+   <a href="#contact" class="btn">Hire Me ↗</a>
+   <a href="#projects" class="btn btn-outline">View My Work</a>
+  </div>
+  <div class="avatar-wrap reveal">
+   <div class="avatar">G</div>
+  </div>
+ </div>
 </section>
 
 <section id="about">
-<div class="container about reveal">
-<p>GET TO KNOW ME</p>
-<h2 class="heading">About <span>Me</span></h2>
-<p>Hi, I'm Gourav, a creative enthusiast passionate about Video Editing, Graphic Designing, Website Designing, and Digital Marketing.</p>
-<p>I love turning ideas into creative visuals and building attractive digital experiences. I enjoy learning new skills, exploring creative trends, and helping businesses build their online presence.</p>
-<p>I'm always excited to take on new challenges and grow as a creative professional.</p>
-<br>
-<p><b>Location:</b> Faridabad, Haryana, India</p>
-<p><b>Experience:</b> Less than 1 year</p>
-</div>
+ <div class="container about-grid">
+  <div class="reveal">
+   <div class="section-label">Get to know me</div>
+   <h2 class="heading">About <span>Me</span></h2>
+   <p class="description">
+    Hi, I'm Gourav, a creative enthusiast passionate about
+    website designing, digital marketing, graphic designing,
+    video editing and photo editing.
+    <br><br>
+    I enjoy learning new technologies, exploring creative trends
+    and building digital experiences that help businesses establish
+    their online presence.
+   </p>
+  </div>
+  <div class="about-card reveal">
+   <h3>Personal Details</h3>
+   <br>
+   <p class="description"><b>📍 Location:</b> Faridabad, Haryana, India</p>
+   <p class="description"><b>💼 Experience:</b> Less than 1 year</p>
+   <p class="description"><b>🎯 Focus:</b> Creative Digital Solutions</p>
+   <p class="description"><b>🤝 Availability:</b> Open to freelance work</p>
+   <div class="stats">
+    <div class="stat"><h3>6+</h3><p>Creative Services</p></div>
+    <div class="stat"><h3>12+</h3><p>Skills & Tools</p></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="services">
-<div class="container">
-<h2 class="heading">My <span>Services</span></h2>
-<div class="grid">
-<div class="card"><div class="icon">🌐</div><h3>Website Creation</h3><p>Modern, responsive and professional websites for businesses.</p></div>
-<div class="card"><div class="icon">📈</div><h3>SEO Optimization</h3><p>Website optimization, keyword research and search visibility.</p></div>
-<div class="card"><div class="icon">🎨</div><h3>Graphic Designing</h3><p>Creative posters, banners, social media graphics and designs.</p></div>
-<div class="card"><div class="icon">🎬</div><h3>Video Editing</h3><p>Professional reels, shorts and engaging video content.</p></div>
-<div class="card"><div class="icon">📸</div><h3>Photo Editing</h3><p>Photo enhancement, retouching and color correction.</p></div>
-<div class="card"><div class="icon">💡</div><h3>Digital Marketing</h3><p>Creative digital solutions to build your online presence.</p></div>
-</div>
-</div>
+ <div class="container">
+  <div class="section-label">What I do</div>
+  <h2 class="heading">My <span>Services</span></h2>
+  <div class="grid">
+   <div class="card reveal"><div class="icon">🌐</div><h3>Website Creation</h3><p>Modern, responsive and professional websites for businesses.</p></div>
+   <div class="card reveal"><div class="icon">📈</div><h3>SEO Optimization</h3><p>Keyword research, on-page SEO and search visibility improvement.</p></div>
+   <div class="card reveal"><div class="icon">🎨</div><h3>Graphic Designing</h3><p>Creative posters, banners and social media graphics.</p></div>
+   <div class="card reveal"><div class="icon">🎬</div><h3>Video Editing</h3><p>Engaging reels, shorts and creative video content.</p></div>
+   <div class="card reveal"><div class="icon">📸</div><h3>Photo Editing</h3><p>Photo enhancement, retouching and color correction.</p></div>
+   <div class="card reveal"><div class="icon">💡</div><h3>Digital Marketing</h3><p>Digital strategies to improve online presence and reach.</p></div>
+  </div>
+ </div>
 </section>
-<section id="skills">
-<div class="container">
-<h2 class="heading">My <span>Skills & Tools</span></h2>
 
-<div class="skills">
-<span>HTML</span>
-<span>CSS</span>
-<span>JavaScript</span>
-<span>WordPress</span>
-<span>SEO</span>
-<span>Canva</span>
-<span>Photoshop</span>
-<span>CapCut</span>
-<span>Graphic Design</span>
-<span>Video Editing</span>
-<span>Photo Editing</span>
-<span>Website Designing</span>
-</div>
-</div>
+<section id="skills">
+ <div class="container">
+  <div class="section-label">My expertise</div>
+  <h2 class="heading">Skills & <span>Tools</span></h2>
+  <p class="description">Technologies and creative tools I use and continue to learn.</p>
+  <div class="skills reveal">
+   <span>HTML</span><span>CSS</span><span>JavaScript</span>
+   <span>WordPress</span><span>SEO</span><span>Canva</span>
+   <span>Photoshop</span><span>CapCut</span>
+   <span>Graphic Design</span><span>Video Editing</span>
+   <span>Photo Editing</span><span>Website Designing</span>
+  </div>
+ </div>
 </section>
 
 <section id="projects">
-<div class="container">
-<h2 class="heading">My <span>Projects</span></h2>
-<p class="description">
-I am continuously learning and creating personal practice projects to improve my creative and technical skills.
-</p>
-
-<div class="grid">
-
-<div class="project">
-<div class="icon">🌐</div>
-<h3>Website Design Project</h3>
-<p>A personal website design concept with a modern and responsive layout.</p>
-</div>
-
-<div class="project">
-<div class="icon">🎨</div>
-<h3>Graphic Design Project</h3>
-<p>Creative social media posts, promotional graphics and banner concepts.</p>
-</div>
-
-<div class="project">
-<div class="icon">🎬</div>
-<h3>Video Editing Project</h3>
-<p>Creative video editing practice, reels and short-form content.</p>
-</div>
-
-<div class="project">
-<div class="icon">📈</div>
-<h3>SEO Practice Project</h3>
-<p>Learning keyword research, on-page SEO and website optimization.</p>
-</div>
-
-</div>
-</div>
+ <div class="container">
+  <div class="section-label">My creative work</div>
+  <h2 class="heading">Featured <span>Projects</span></h2>
+  <p class="description">Some personal practice projects and creative concepts.</p>
+  <div class="grid">
+   <div class="project reveal">
+    <div class="icon">🌐</div>
+    <div class="project-type">Web Design</div>
+    <h3>Portfolio Website</h3>
+    <p>A personal responsive website design with a modern layout.</p>
+   </div>
+   <div class="project reveal">
+    <div class="icon">🎨</div>
+    <div class="project-type">Graphic Design</div>
+    <h3>Social Media Graphics</h3>
+    <p>Creative social media posts, promotional graphics and banners.</p>
+   </div>
+   <div class="project reveal">
+    <div class="icon">🎬</div>
+    <div class="project-type">Video Editing</div>
+    <h3>Reels & Short Videos</h3>
+    <p>Short-form video editing and creative content practice.</p>
+   </div>
+   <div class="project reveal">
+    <div class="icon">📈</div>
+    <div class="project-type">SEO</div>
+    <h3>SEO Practice</h3>
+    <p>Keyword research and on-page website optimization practice.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="education">
-<div class="container">
-<h2 class="heading">My <span>Education</span></h2>
-
-<div class="card">
-<div class="icon">🎓</div>
-<h3>Bachelor of Computer Applications (BCA)</h3>
-<p>Academic background in computer applications and technology.</p>
-<br>
-<h3>Digital Marketing Course</h3>
-<p>Learning digital marketing strategies, SEO and online promotion.</p>
-</div>
-
-</div>
+ <div class="container">
+  <div class="section-label">My background</div>
+  <h2 class="heading">Education & <span>Learning</span></h2>
+  <div class="education-list">
+   <div class="education-item reveal">
+    <h3>🎓 Bachelor of Computer Applications (BCA)</h3>
+    <p>Academic background in computer applications and technology.</p>
+   </div>
+   <div class="education-item reveal">
+    <h3>📚 Digital Marketing Course</h3>
+    <p>Learning digital marketing strategies, SEO and online promotion.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="contact">
-<div class="container">
-
-<h2 class="heading">Let's <span>Connect!</span></h2>
-
-<div class="contact-box">
-<h2>Have a project in mind?</h2>
-
-<p class="description">
-Let's work together and turn your creative ideas into reality.
-I am open to freelance opportunities and creative collaborations.
-</p>
-
-<br>
-
-<a class="btn" href="https://wa.me/918168041401" target="_blank">
-WhatsApp Me ↗
-</a>
-
-<a class="btn" href="mailto:gouravbansal1225@gmail.com">
-Send Email ↗
-</a>
-
-<a class="btn" href="https://www.instagram.com/_gouraveditz/" target="_blank">
-Instagram ↗
-</a>
-
-<br><br>
-
-<p class="description">
-<b>Email:</b> gouravbansal1225@gmail.com
-<br>
-<b>Phone:</b> +91 8168041401
-<br>
-<b>Location:</b> Faridabad, Haryana, India
-<br>
-<b>Instagram:</b> @_gouraveditz
-</p>
-
-</div>
-</div>
+ <div class="container">
+  <div class="contact-box reveal">
+   <div class="section-label">Let's work together</div>
+   <h2 class="heading">Let's <span>Connect!</span></h2>
+   <h3>Have a project in mind?</h3>
+   <p class="description">
+    Let's turn your creative ideas into reality.
+    I am open to freelance opportunities and collaborations.
+   </p>
+   <div class="contact-links">
+    <a href="https://wa.me/918168041401" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a href="mailto:gouravbansal1225@gmail.com">✉️ Email</a>
+    <a href="https://www.instagram.com/_gouraveditz/" target="_blank" rel="noopener">📸 Instagram</a>
+   </div>
+   <br>
+   <p class="description">Faridabad, Haryana, India</p>
+  </div>
+ </div>
 </section>
+</main>
+
+<a class="whatsapp" href="https://wa.me/918168041401"
+ target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
 
 <footer>
-<p>© <span id="year"></span> Gourav. All Rights Reserved.</p>
-<p>Designed with ❤️ by Gourav</p>
+ <div class="container">
+  <p>© <span id="year"></span> Gourav. All Rights Reserved.</p>
+  <p>Designed with ❤️ by Gourav</p>
+ </div>
 </footer>
 
 <script>
+document.getElementById("year").textContent = new Date().getFullYear();
 
-// Automatic copyright year
-document.getElementById("year").textContent =
-new Date().getFullYear();
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-// Smooth scrolling
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-link.addEventListener("click", function(e) {
-const target = document.querySelector(this.getAttribute("href"));
-if(target){
-e.preventDefault();
-target.scrollIntoView({
-behavior:"smooth"
-});
-}
-});
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+ menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
-// Scroll reveal animation
+document.querySelectorAll(".nav-links a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰";
+ });
+});
+
 const observer = new IntersectionObserver(entries => {
-entries.forEach(entry => {
-if(entry.isIntersecting){
-entry.target.classList.add("reveal");
-}
-});
-});
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
 
-document.querySelectorAll(".card, .project, section").forEach(el => {
-observer.observe(el);
-});
-
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 </script>
 
 </body>
