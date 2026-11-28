@@ -219,6 +219,144 @@ footer{
  *,*:before,*:after{transition:none!important;animation:none!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* ===== PREMIUM ANIMATIONS ===== */
+
+/* Animated background glow */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .35;
+  z-index: -1;
+  pointer-events: none;
+  animation: glowFloat 9s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  background: #9333ea;
+  top: 15%;
+  right: 5%;
+}
+
+.hero::after {
+  background: #2563eb;
+  bottom: 5%;
+  left: 5%;
+  animation-delay: -4s;
+}
+
+@keyframes glowFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(45px, -35px) scale(1.3); }
+}
+
+/* Typing cursor */
+.typing-cursor {
+  color: #60a5fa;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Avatar floating */
+.avatar {
+  animation: avatarFloat 4s ease-in-out infinite;
+}
+
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+/* Card 3D effect */
+.card, .project {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .25s ease, border-color .3s, box-shadow .3s;
+}
+
+.card:hover, .project:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 15px 40px #8b5cf633;
+}
+
+/* Skill tag animation */
+.skills span {
+  animation: skillAppear .6s both;
+  transition: .3s;
+}
+
+.skills span:nth-child(2n) { animation-delay: .08s; }
+.skills span:nth-child(3n) { animation-delay: .16s; }
+
+@keyframes skillAppear {
+  from { opacity: 0; transform: translateY(18px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.skills span:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 8px 22px #8b5cf655;
+}
+
+/* Button glow */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  box-shadow: 0 0 15px #8b5cf6aa, 0 0 35px #3b82f655;
+}
+
+/* WhatsApp pulse */
+.whatsapp {
+  animation: whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse {
+  0%, 100% { box-shadow: 0 5px 25px #25d36655; }
+  50% { box-shadow: 0 5px 35px #25d366aa, 0 0 0 10px #25d36615; }
+}
+
+/* Smooth reveal */
+.reveal {
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Mobile performance */
+@media(max-width:600px) {
+  .hero::before, .hero::after {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion:reduce) {
+  .avatar, .hero::before, .hero::after,
+  .whatsapp, .skills span {
+    animation: none !important;
+  }
+} 
 </style>
 </head>
 
@@ -247,7 +385,7 @@ footer{
   <div class="hero-content reveal">
    <span class="tag">✦ WELCOME TO MY PORTFOLIO</span>
    <h1>Hi, I'm <span class="gradient">Gourav</span></h1>
-   <h2>Web Designer & Digital Marketer</h2>
+   <h2><span class="typing-text"></span><span class="typing-cursor">|</span></h2>
    <p>
     I create modern websites, engaging graphics and creative digital
     experiences. I love transforming ideas into meaningful designs
@@ -433,6 +571,80 @@ const observer = new IntersectionObserver(entries => {
 },{threshold:0.12});
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* ===== TYPING ANIMATION ===== */
+const typingElement = document.querySelector(".typing-text");
+
+const roles = [
+  "Web Designer",
+  "Digital Marketer",
+  "Graphic Designer",
+  "Creative Editor"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  if (!typingElement) return;
+
+  const currentRole = roles[roleIndex];
+
+  typingElement.textContent = currentRole.substring(0, charIndex);
+
+  if (!deleting && charIndex < currentRole.length) {
+    charIndex++;
+    setTimeout(typeEffect, 100);
+  } else if (deleting && charIndex > 0) {
+    charIndex--;
+    setTimeout(typeEffect, 55);
+  } else {
+    deleting = !deleting;
+
+    if (!deleting) {
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+
+    setTimeout(typeEffect, deleting ? 1200 : 300);
+  }
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  typeEffect();
+} else if (typingElement) {
+  typingElement.textContent = "Web Designer & Digital Marketer";
+}
+
+/* ===== 3D CARD TILT ===== */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".card, .project").forEach(card => {
+    card.addEventListener("mousemove", event => {
+      const rect = card.getBoundingClientRect();
+
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const rotateY = ((x / rect.width) - .5) * 10;
+      const rotateX = ((.5 - y / rect.height)) * 10;
+
+      card.style.transform =
+        `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform =
+        "perspective(800px) rotateX(0) rotateY(0) translateY(0)";
+    });
+  });
+}
+
+/* ===== STAGGERED SCROLL REVEAL ===== */
+document.querySelectorAll(".grid").forEach(grid => {
+  grid.querySelectorAll(".reveal").forEach((item, index) => {
+    item.style.transitionDelay = `${index * 100}ms`;
+  });
+}); 
 </script>
 
 </body>
